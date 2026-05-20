@@ -1,0 +1,405 @@
+/* Continuación del CSS - Colocar al final del archivo */
+
+.campo_fecha label, .campo_busqueda label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #1e3c5c;
+}
+
+.campo_fecha input, .campo_busqueda input {
+    padding: 12px 15px;
+    border: 2px solid #e0e6ed;
+    border-radius: 12px;
+    font-size: 1rem;
+    width: 250px;
+    transition: all 0.3s;
+}
+
+.campo_fecha input:focus, .campo_busqueda input:focus {
+    border-color: #2a5298;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(42,82,152,0.1);
+}
+
+.btn_buscar {
+    background: linear-gradient(135deg, #2a5298, #1e3c5c);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn_buscar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(30,60,92,0.3);
+}
+
+/* Tablas */
+.tabla_container, .tabla_pacientes, .tabla_pacientes_medico {
+    overflow-x: auto;
+    background: white;
+    border-radius: 20px;
+    padding: 5px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    margin: 20px 0;
+}
+
+.tabla_citas, .tabla_especialidades {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabla_citas th, .tabla_especialidades th {
+    background: #f0f4f9;
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+    color: #1e3c5c;
+}
+
+.tabla_citas td, .tabla_especialidades td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #eef2f7;
+}
+
+.tabla_citas tr:hover, .tabla_especialidades tr:hover {
+    background: #f8fafd;
+}
+
+/* Estados */
+.estado_pendiente, .estado_debe {
+    background: #fff3cd;
+    color: #856404;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.estado_pagado, .estado_pagado_texto {
+    background: #d4edda;
+    color: #155724;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.estado_por_atender {
+    background: #cce5ff;
+    color: #004085;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.estado_atendido {
+    background: #d1ecf1;
+    color: #0c5460;
+    padding: 5px 12px;
+    border-radius: 20px;
+}
+
+.cupo_disponible {
+    color: #28a745;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.cupo_agotado, .texto_agotado {
+    color: #dc3545;
+    font-weight: 700;
+}
+
+/* Botones */
+.btn_reservar, .btn_cobrar, .btn_atender {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn_cobrar {
+    background: linear-gradient(135deg, #ffc107, #ff9f00);
+}
+
+.btn_atender {
+    background: linear-gradient(135deg, #17a2b8, #138496);
+}
+
+.btn_reservar:hover, .btn_cobrar:hover, .btn_atender:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+}
+
+.btn_guardar {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.btn_cancelar {
+    background: #6c757d;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 12px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+
+/* Modales */
+.ventana_modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.contenido_modal {
+    background: white;
+    border-radius: 25px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: modalAnimacion 0.3s ease;
+}
+
+@keyframes modalAnimacion {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.cabecera_modal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #1e3c5c, #2a5298);
+    color: white;
+    border-radius: 25px 25px 0 0;
+}
+
+.cerrar_modal {
+    font-size: 28px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.cerrar_modal:hover {
+    transform: scale(1.2);
+}
+
+.campo_formulario {
+    margin-bottom: 20px;
+    padding: 0 20px;
+}
+
+.campo_formulario label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #1e3c5c;
+}
+
+.campo_formulario input, .campo_formulario select, .campo_formulario textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e0e6ed;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.campo_formulario textarea {
+    resize: vertical;
+}
+
+/* Estadísticas */
+.estadisticas_caja, .estadisticas_medico {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.tarjeta_estadistica {
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: all 0.3s;
+}
+
+.tarjeta_estadistica:hover {
+    transform: translateY(-5px);
+}
+
+.tarjeta_estadistica i {
+    font-size: 2.5rem;
+    color: #2a5298;
+    margin-bottom: 10px;
+}
+
+.numero_estadistica {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #1e3c5c;
+}
+
+.tarjeta_estadistica.exito i {
+    color: #28a745;
+}
+
+.tarjeta_estadistica.warning i {
+    color: #ffc107;
+}
+
+.tarjeta_estadistica.total i {
+    color: #17a2b8;
+}
+
+/* Info adicional */
+.info_especialidad_box, .info_cobro, .datos_cobro {
+    background: #e8f4fd;
+    padding: 15px;
+    border-radius: 12px;
+    margin: 15px 20px;
+}
+
+.formulario_atencion .datos_paciente {
+    background: #e8f4fd;
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+}
+
+.info_paciente {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.botones_formulario {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+    padding: 0 20px 20px;
+}
+
+.fila_vacia td, .sin_datos {
+    text-align: center;
+    padding: 40px;
+    color: #6c757d;
+}
+
+/* Alertas */
+.alert_info {
+    background: #cce5ff;
+    color: #004085;
+    padding: 15px;
+    border-radius: 12px;
+    margin: 20px 0;
+    text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .contenedor_central {
+        padding: 0 15px;
+    }
+    
+    .cabecera_principal .contenedor_central {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .formulario_busqueda {
+        flex-direction: column;
+    }
+    
+    .campo_fecha input, .campo_busqueda input {
+        width: 100%;
+    }
+    
+    .tabla_citas, .tabla_especialidades {
+        font-size: 0.85rem;
+    }
+    
+    .tabla_citas th, .tabla_citas td {
+        padding: 8px;
+    }
+    
+    .botones_formulario {
+        flex-direction: column;
+    }
+    
+    .tarjeta_historial {
+        margin: 15px 0;
+    }
+}
+
+.tarjeta_historial {
+    background: white;
+    border-radius: 15px;
+    margin: 20px 0;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.historial_header {
+    background: #f0f4f9;
+    padding: 12px 20px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    font-size: 0.85rem;
+}
+
+.historial_body {
+    padding: 20px;
+}
+
+.historial_body p {
+    margin-bottom: 10px;
+    line-height: 1.5;
+}

@@ -1,0 +1,8 @@
+Usuario: cajero
+Contraseña: 123456
+----------------------------------
+Usuario: medico
+Contraseña: 123456
+-------------------------------------
+Usuario: admin
+Contraseña: 123456
